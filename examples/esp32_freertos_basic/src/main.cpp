@@ -7,13 +7,13 @@ static sched_task_ctx_t *s_fast_task_ctx = nullptr;
 
 static void fast_periodic_task(void *arg) {
     constexpr uint32_t kPeriodMs = 20;
-    constexpr uint32_t kPeriodUs = kPeriodMs * 1000;
-    constexpr uint32_t kDeadlineUs = 15000;
+    [[maybe_unused]] constexpr uint32_t kPeriodUs = kPeriodMs * 1000;
+    [[maybe_unused]] constexpr uint32_t kDeadlineUs = 15000;
 
     s_fast_task_ctx = SCHED_TRACE_REG("fast_task", kPeriodUs, kDeadlineUs);
 
     TickType_t last_wake = xTaskGetTickCount();
-    uint32_t job_id = 0;
+    [[maybe_unused]] uint32_t job_id = 0;
 
     while (true) {
         vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(kPeriodMs));
