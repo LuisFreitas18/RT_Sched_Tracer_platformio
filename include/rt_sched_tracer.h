@@ -88,5 +88,5 @@ extern "C"
   #define SCHED_TRACE_ARRIVE(ctx)            do {} while (0)
   #define SCHED_TRACE_START(ctx)             do {} while (0)
   #define SCHED_TRACE_END(ctx, job_id)       do {} while (0)
-  #define SCHED_TRACE_FLUSH(max_rows)        ((size_t)0)
+  #define SCHED_TRACE_FLUSH(max_rows)        do { (void)(max_rows); } while (0)
 #endif
