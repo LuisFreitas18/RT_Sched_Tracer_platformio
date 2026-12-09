@@ -129,7 +129,8 @@ extern "C"
         uint8_t miss = (end_us > abs_deadline) ? 1 : 0;
 
         sched_port_lock();
-        uint32_t seq_num = ++s_seq;
+        uint32_t seq_num = s_seq + 1;
+        s_seq = seq_num;
         sched_port_unlock();
 
         sched_trace_row_t row{
