@@ -1,0 +1,12 @@
+{
+  "name": "rt_sched_tracer",
+  "version": "1.0.0",
+  "description": "Obtain WCET real-time task scheduling values. Works with FreeRTOS. TRACECSV for posterior scheduling analysis",
+  "frameworks": ["espidf", "arduino", "stm32cube"],
+  "platforms": ["espressif32", "ststm32", "atmelavr", "raspberrypi"],
+  "build": {
+    "flags": [
+      "-DENABLE_SCHED_TRACER=1"
+    ]
+  }
+}
